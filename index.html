@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kennard Yanting Chan</title>
+  <meta name="description" content="Kennard Yanting Chan: Postdoctoral researcher at CMU (Human Sensing Lab), incoming Postdoc at MIT EECS & MIT Media Lab. 3D computer vision, human reconstruction, and video world models.">
+  <style>
+    :root {
+      --bg: #ffffff;
+      --text: #1f2328;
+      --muted: #59636e;
+      --accent: #a31f34;      /* MIT-ish red */
+      --accent-2: #c41230;    /* CMU-ish red */
+      --card: #f6f8fa;
+      --border: #d8dee4;
+      --chip: #eef1f4;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0f1115;
+        --text: #e6edf3;
+        --muted: #9aa5b1;
+        --accent: #ff7b8a;
+        --accent-2: #ff8f8f;
+        --card: #161b22;
+        --border: #30363d;
+        --chip: #1f252d;
+      }
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      line-height: 1.65;
+      font-size: 17px;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .wrap { max-width: 860px; margin: 0 auto; padding: 56px 24px 40px; }
+
+    /* Header */
+    header { display: flex; gap: 32px; align-items: center; flex-wrap: wrap; }
+    .photo {
+      width: 168px; height: 168px; border-radius: 50%;
+      object-fit: cover; border: 3px solid var(--border);
+      background: var(--chip);
+      flex-shrink: 0;
+    }
+    .photo-fallback {
+      display: none; align-items: center; justify-content: center;
+      font-size: 52px; font-weight: 700; color: var(--muted);
+    }
+    .intro { flex: 1; min-width: 260px; }
+    h1 { font-size: 2.2rem; margin: 0 0 6px; line-height: 1.2; }
+    .roles { margin: 0; color: var(--muted); }
+    .roles strong { color: var(--text); font-weight: 600; }
+    .links { margin-top: 14px; display: flex; gap: 10px; flex-wrap: wrap; }
+    .links a {
+      font-size: 0.9rem; padding: 5px 12px; border: 1px solid var(--border);
+      border-radius: 999px; color: var(--text);
+    }
+    .links a:hover { border-color: var(--accent); color: var(--accent); text-decoration: none; }
+
+    /* Recruiting banner */
+    .banner {
+      margin: 40px 0 8px; padding: 20px 24px;
+      border-left: 4px solid var(--accent);
+      background: var(--card); border-radius: 8px;
+    }
+    .banner h2 { margin: 0 0 8px; font-size: 1.15rem; border: none; padding: 0; }
+    .banner p { margin: 6px 0; }
+
+    /* Sections */
+    section { margin-top: 44px; }
+    h2 {
+      font-size: 1.35rem; margin: 0 0 14px; padding-bottom: 6px;
+      border-bottom: 1px solid var(--border);
+    }
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; padding: 0; margin: 0; list-style: none; }
+    .chips li {
+      background: var(--chip); border: 1px solid var(--border);
+      padding: 4px 12px; border-radius: 999px; font-size: 0.92rem;
+    }
+    .note { color: var(--muted); font-size: 0.95rem; margin-top: 12px; }
+
+    .pubs { list-style: none; padding: 0; margin: 0; }
+    .pubs li {
+      display: flex; gap: 14px; align-items: baseline;
+      padding: 8px 0; border-bottom: 1px dashed var(--border);
+    }
+    .pubs li:last-child { border-bottom: none; }
+    .venue {
+      flex-shrink: 0; min-width: 104px; font-weight: 700; font-size: 0.85rem;
+      color: var(--accent); letter-spacing: 0.02em;
+    }
+    .pub-title { flex: 1; }
+    .pub-title .t { display: block; font-weight: 600; }
+    .pub-title .au { display: block; font-size: 0.92rem; }
+    .pub-title .vn { display: block; font-size: 0.88rem; color: var(--muted); font-style: italic; }
+
+    /* Contact */
+    .contact-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; margin-top: 14px; }
+    .btn {
+      display: block; text-align: center; padding: 12px 16px; border-radius: 8px;
+      background: var(--accent); color: #fff; font-weight: 600; font-size: 0.95rem;
+    }
+    .btn.alt { background: var(--accent-2); }
+    @media (prefers-color-scheme: dark) { .btn { color: #0f1115; } }
+    .btn:hover { opacity: 0.9; text-decoration: none; }
+    code {
+      background: var(--chip); padding: 1px 6px; border-radius: 4px;
+      font-size: 0.9em; border: 1px solid var(--border);
+    }
+
+    footer { margin-top: 56px; color: var(--muted); font-size: 0.85rem; text-align: center; }
+
+    @media (max-width: 560px) {
+      header { flex-direction: column; text-align: center; }
+      .links { justify-content: center; }
+      h1 { font-size: 1.8rem; }
+      .pubs li { flex-direction: column; gap: 2px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+
+    <header>
+      <!-- Put a square photo named photo.jpg in the same folder as this file -->
+      <img class="photo" src="photo.jpg" alt="Photo of Kennard Yanting Chan"
+           onerror="this.style.display='none'; document.getElementById('initials').style.display='flex';">
+      <div id="initials" class="photo photo-fallback" aria-hidden="true">KC</div>
+
+      <div class="intro">
+        <h1>Kennard Yanting Chan</h1>
+        <p class="roles">
+          <strong>Postdoctoral Researcher</strong>, Carnegie Mellon University<br>
+          Human Sensing Lab, with Prof. Fernando De la Torre
+        </p>
+        <p class="roles" style="margin-top:8px">
+          <strong>Incoming Postdoc</strong>, MIT EECS &amp; MIT Media Lab<br>
+          Multisensory Intelligence group, with Prof. Paul Liang
+        </p>
+      </div>
+    </header>
+
+    <div class="banner">
+      <h2>🔍 Looking for collaborators</h2>
+      <p>
+        I'm actively looking for students who want to work with <strong>Prof. Fernando De la Torre</strong>
+        (CMU) and <strong>Prof. Paul Liang</strong> (MIT). Bachelor's, Master's, and PhD students are all welcome,
+        <strong>as long as you can commit a fixed and meaningful amount of time each week.</strong>
+      </p>
+      <p>
+        If you already have a project where I could help, feel free to reach out too.
+        <a href="#contact">How to contact me →</a>
+      </p>
+    </div>
+
+    <section id="about">
+      <h2>About Me</h2>
+      <p>
+        I'm a postdoctoral researcher in the Human Sensing Lab at Carnegie Mellon University, where I lead
+        three research projects targeting CVPR 2027 with a team of PhD, Master's, and undergraduate students.
+        We're planning new projects for the coming year and are recruiting now.
+      </p>
+      <p>
+        I completed my PhD at <strong>Nanyang Technological University (NTU), Singapore</strong> in three years,
+        publishing six papers as sole first author during that time, at ICLR, ECCV, CVPR, AAAI, and NeurIPS. Before that, I was an AI researcher at
+        A*STAR in Singapore and received the <strong>A*STAR International Fellowship (AIF)</strong>.
+      </p>
+    </section>
+
+    <section id="research">
+      <h2>Research Interests</h2>
+      <ul class="chips">
+        <li>3D Computer Vision</li>
+        <li>Human Reconstruction</li>
+        <li>Controllable Video Models</li>
+        <li>Interactive Video World Models</li>
+        <li>Multi-agent Video World Models</li>
+      </ul>
+      <p class="note">
+        <strong>Coming in 2027:</strong> exploring the intersection of Agentic AI and Video World Models.
+      </p>
+    </section>
+
+    <section id="news">
+      <h2>News</h2>
+      <ul class="pubs">
+        <li><span class="venue">Jan 2027</span><span class="pub-title">Joining MIT EECS &amp; MIT Media Lab as a Postdoc in Prof. Paul Liang's Multisensory Intelligence group.</span></li>
+      </ul>
+    </section>
+
+    <section id="publications">
+      <h2>Selected Publications</h2>
+      <ul class="pubs">
+        <li><span class="venue">ICLR 2025</span><span class="pub-title">
+          <span class="t">Robust-PIFu: Robust Pixel-aligned Implicit Function for 3D Human Digitalization from a Single Image</span>
+          <span class="au"><strong>K. Y. Chan</strong>, F. Liu, G. Lin, C. S. Foo, W. Lin</span>
+          <span class="vn">International Conference on Learning Representations (ICLR), 2025</span>
+        </span></li>
+        <li><span class="venue">ECCV 2024</span><span class="pub-title">
+          <span class="t">3DFG-PIFu: 3D Feature Grids for Human Digitization from Sparse Views</span>
+          <span class="au"><strong>K. Y. Chan</strong>, F. Liu, G. Lin, C. S. Foo, W. Lin</span>
+          <span class="vn">European Conference on Computer Vision (ECCV), 2024</span>
+        </span></li>
+        <li><span class="venue">CVPR 2024</span><span class="pub-title">
+          <span class="t">R-Cyclic Diffuser: Reductive and Cyclic Latent Diffusion for 3D Clothed Human Digitalization</span>
+          <span class="au"><strong>K. Y. Chan</strong>, F. Liu, G. Lin, C. S. Foo, W. Lin</span>
+          <span class="vn">IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR), 2024</span>
+        </span></li>
+        <li><span class="venue">AAAI 2024</span><span class="pub-title">
+          <span class="t">Fine Structure-Aware Sampling: A New Sampling Training Scheme for Pixel-Aligned Implicit Models in Single-View Human Reconstruction</span>
+          <span class="au"><strong>K. Y. Chan</strong>, F. Liu, G. Lin, C. S. Foo, W. Lin</span>
+          <span class="vn">AAAI Conference on Artificial Intelligence (AAAI), 2024</span>
+        </span></li>
+        <li><span class="venue">NeurIPS 2022</span><span class="pub-title">
+          <span class="t">S-PIFu: Integrating Parametric Human Models with PIFu for Single-view Clothed Human Reconstruction</span>
+          <span class="au"><strong>K. Y. Chan</strong>, G. Lin, H. Zhao, W. Lin</span>
+          <span class="vn">Conference on Neural Information Processing Systems (NeurIPS), 2022</span>
+        </span></li>
+        <li><span class="venue">ECCV 2022</span><span class="pub-title">
+          <span class="t">IntegratedPIFu: Integrated Pixel Aligned Implicit Function for Single-view Human Reconstruction</span>
+          <span class="au"><strong>K. Y. Chan</strong>, G. Lin, H. Zhao, W. Lin</span>
+          <span class="vn">European Conference on Computer Vision (ECCV), 2022</span>
+        </span></li>
+        <li><span class="venue">IROS 2019</span><span class="pub-title">
+          <span class="t">Dense 3D Reconstruction for Visual Tunnel Inspection using Unmanned Aerial Vehicle</span>
+          <span class="au">R. S. Pahwa, <strong>K. Y. Chan</strong>, J. Bai, V. B. Saputra, M. N. Do, S. Foong</span>
+          <span class="vn">IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS), 2019</span>
+        </span></li>
+      </ul>
+    </section>
+
+    <section id="contact">
+      <h2>Contact</h2>
+      <p>
+        Email: <a href="mailto:kcyt026@gmail.com">kcyt026@gmail.com</a> (preferred)
+        &nbsp;·&nbsp; <a href="mailto:kennardc@andrew.cmu.edu">kennardc@andrew.cmu.edu</a>
+      </p>
+      <p>
+        <strong>Please use one of these exact subject lines</strong>, so your email doesn't get lost:<br>
+        <code>Collaboration Request with Prof. Paul Liang</code><br>
+        <code>Collaboration Request with Prof. Fernando De la Torre</code>
+      </p>
+      <p class="note">These buttons open an email with the subject already filled in:</p>
+      <div class="contact-grid">
+        <a class="btn" href="mailto:kcyt026@gmail.com?subject=Collaboration%20Request%20with%20Prof.%20Paul%20Liang">
+          Collaborate with Prof. Paul Liang (MIT)
+        </a>
+        <a class="btn alt" href="mailto:kcyt026@gmail.com?subject=Collaboration%20Request%20with%20Prof.%20Fernando%20De%20la%20Torre">
+          Collaborate with Prof. De la Torre (CMU)
+        </a>
+      </div>
+    </section>
+
+    <footer>
+      © <span id="year"></span> Kennard Yanting Chan
+    </footer>
+  </div>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
